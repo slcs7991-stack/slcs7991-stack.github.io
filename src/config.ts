@@ -11,9 +11,12 @@ declare global {
   }
 }
 
+// 相对 base，兼容 GitHub Pages 子路径（vite base: './'）
+const BASE = import.meta.env.BASE_URL;
+
 export const PHOTO_PATHS: string[] = window.__PHOTOS__?.length
   ? window.__PHOTOS__
-  : Array.from({ length: TOTAL_NUMBERED_PHOTOS }, (_, i) => `/photos/${i + 1}.jpg`);
+  : Array.from({ length: TOTAL_NUMBERED_PHOTOS }, (_, i) => `${BASE}photos/${i + 1}.jpg`);
 
 /** The order prints come up in when you pinch. Newest two first, then the rest. */
 export const PHOTO_ORDER: number[] = (() => {

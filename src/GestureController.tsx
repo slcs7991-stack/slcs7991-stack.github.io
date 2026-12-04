@@ -200,13 +200,13 @@ export default function GestureController({ enabled, debug, onStatus, onGesture,
       try {
         const vision = await import('@mediapipe/tasks-vision');
         GestureDrawingUtils = vision.DrawingUtils as unknown as DrawingUtilsCtor;
-        const fileset = await vision.FilesetResolver.forVisionTasks('/mediapipe/wasm');
+        const fileset = await vision.FilesetResolver.forVisionTasks(`${import.meta.env.BASE_URL}mediapipe/wasm`);
         if (cancelled) return;
 
         const build = (delegate: 'GPU' | 'CPU') =>
           vision.GestureRecognizer.createFromOptions(fileset, {
             baseOptions: {
-              modelAssetPath: '/mediapipe/gesture_recognizer.task',
+              modelAssetPath: `${import.meta.env.BASE_URL}mediapipe/gesture_recognizer.task`,
               delegate,
             },
             runningMode: 'VIDEO',
